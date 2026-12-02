@@ -184,11 +184,11 @@ def make_draft_node(
         date = _booking_date(humans[-1] if humans else "", ex, now)
         if date is None or ex.time is None:
             a, c = deps.schedule.open, deps.schedule.close
-            return _reply(
+            intro = (
                 f"¿Qué día y a qué hora te gustaría tu cita de *{service.nombre}*? "
-                f"Atendemos de {a:%H:%M} a {c:%H:%M}.",
-                "booking_needs_info",
+                f"Atendemos de {a:%H:%M} a {c:%H:%M}."
             )
+            return _offer(deps, now, intro)
         start = datetime.combine(date, ex.time, tzinfo=LIMA)
         try:
             inp = AgendarInput(

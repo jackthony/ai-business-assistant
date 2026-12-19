@@ -24,3 +24,5 @@ data/**/crudo/
 
 # Worktrees aislados de los subagentes del orquestador (Claude Code)
 .claude/worktrees/
+
+*.db
